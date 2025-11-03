@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,600&display=swap');
+
+:root {
+  --white: #ffffff;
+  --cultured-3: #f4f4f4;
+  --dark-blue: #007BFF;
+  --dark-orange: #FFA500;
+  --transition: border-color 0.3s, background-color 0.3s;
+  --fs-3: 1.3rem;
+  --light-gray: #eaeaea;
+  --padding-md: 20px;
+  --padding-sm: 15px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+article {
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--padding-md);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #455a90; /* Enhanced contrast */
+  overflow-y: scroll;
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--padding-md);
+}
+
+.bus-charted {
+  background-color: var(--cultured-3);
+  padding: var(--padding-md);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px 0;
+}
+
+.bus-section {
+  margin-bottom: 20px;
+  padding: var(--padding-md);
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  transition: background-color var(--transition);
+}
+
+.bus-section h3 {
+  color: var(--dark-blue);
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+.bus-section p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Expanded media queries */
+@media (max-width: 768px) {
+  header {
+    padding: var(--padding-sm);
+  }
+
+  .container {
+    padding: var(--padding-sm);
+  }
+
+  .bus-section {
+    padding: var(--padding-sm);
+  }
+}
+
+@media (max-width: 576px) {
+  .bus-section h3 {
+    font-size: 1.6rem; /* Adjust font size for smaller screens */
+  }
+}
+
+.bus-section.oscar {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.bus-section.oscar .bus-image {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.bus-section.oscar h3 {
+  color: var(--dark-blue);
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.features-list {
+  list-style-type: none;
+  padding: 0;
+}
+
+.features-list li {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 1.2em;
+}

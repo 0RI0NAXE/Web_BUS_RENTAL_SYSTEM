@@ -1,0 +1,354 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@1,600&display=swap');
+
+:root {
+  --white: #ffffff;
+  --cultured-3: #f4f4f4;
+  --dark-blue: #007BFF;
+  --dark-orange: #FFA500;
+  --transition: border-color 0.3s;
+  --fs-3: 1.3em;
+  --light-gray: #eaeaea;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #455a90;
+  overflow-y: scroll;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 99;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.bluebus {
+  font-size: 2em;
+  color: #fff;
+  user-select: none;
+}
+
+.navigation a {
+  position: relative;
+  font-size: 1.1em;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 40px;
+}
+
+.navigation a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+
+.navigation a:hover:after {
+  transform: scaleX(1);
+}
+
+.navigation .btnProfile-popup {
+  width: 130px;
+  height: 50px;
+  background: transparent;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1em;
+  color: #fff;
+  font-weight: 500;
+  margin-left: 40px;
+  transition: 0.3s;
+}
+
+.navigation .btnProfile-popup:hover {
+  background: #fff;
+  color: #162938;
+}
+
+.container {
+  max-width: 1200px; /* Adjust this value as needed */
+  margin: 0 auto; /* Center the container horizontally */
+  height: 100vh;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.home {
+    position: relative;
+    min-height: 100vh;
+    background: url('homepagebus.jpg') no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    color: #fff;
+    order: 1;
+}
+  
+.homepage {
+    padding: 50px;
+    border-radius: 15px;
+    max-width: 80%;
+    margin: auto 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2), 0 6px 20px rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+  
+.homepage h2 {
+    color: #fff;
+    font-size: 3.5em;
+}
+  
+.homepage h1 {
+    color: #007BFF;
+    font-size: 3.5em;
+}
+  
+.homepage p {
+    font-size: 1.6em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #fff;
+}
+  
+.homepage a.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 1.4em;
+    text-decoration: none;
+    background-color: #3498db;
+    color: #fff;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+  
+.homepage a.btn:hover {
+    background-color: #2980b9;
+}
+
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* Style for the admin profile popup */
+.adminprofile-popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+    border-radius: 8px;
+    width: 300px;
+    max-width: 80%;
+}
+
+/* Style for the close button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #555;
+}
+
+/* Style for the form inside the popup */
+.adminprofile-popup form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Style for form labels */
+.adminprofile-popup label {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+/* Style for form input fields */
+.adminprofile-popup input {
+    padding: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Style for the button */
+.adminprofile-popup .btn {
+    background-color: #4caf50;
+    color: #fff;
+    padding: 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Style for the logout button */
+.adminprofile-popup .delete-btn {
+    background-color: #f44336;
+    color: #fff;
+    padding: 12px;
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Hover effect for buttons */
+.adminprofile-popup .btn:hover, .adminprofile-popup .delete-btn:hover {
+    opacity: 0.9;
+}
+
+/* Responsive styling */
+@media (max-width: 600px) {
+    .adminprofile-popup {
+        width: 90%;
+    }
+}
+
+.bus-list {
+    display: flex;
+    flex-direction: row; /* Display bus list and table side by side */
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 20px 0; /* Adjust the top and bottom margin as needed */
+}
+
+.bus-list.oscar { background-color: #FFD700; } /* Oscar Bus List - Yellow */
+.bus-list.tanggo { background-color: #00FA9A; } /* Tanggo Bus List - MediumSpringGreen */
+.bus-list.yankee { background-color: #4169E1; } /* Yankee Bus List - RoyalBlue */
+
+
+.table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    margin-left: 20px; /* Adjust the spacing between bus list and table */
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: #f2f2f2;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #e6f7ff;
+}
+
+@media (max-width: 768px) {
+    th, td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .bus-list {
+        flex-direction: column; /* Stack elements vertically on smaller screens */
+        text-align: center; /* Center elements when stacked */
+    }
+
+    .table-container {
+        margin-left: 0; /* Remove left margin when stacked */
+        margin-top: 20px; /* Add top margin between bus list and table on smaller screens */
+    }
+}
+
+.container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 10px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+button {
+  background-color: #007bff;
+  color: #fff;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-bottom: 10px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+.btn-update-bus {
+  background-color: #28a745;
+}
+
+.btn-update-bus:hover {
+  background-color: #218838;
+}
+
+.btn-delete-bus {
+  background-color: #dc3545;
+}
+
+.btn-delete-bus:hover {
+  background-color: #c82333;
+}
